@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Tugas Perulangan JavaScript - Interactive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px 120px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            animation: float 12s infinite linear;
+        }
+
+        .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 4px; height: 4px; left: 25%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 8px; height: 8px; left: 40%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 70%; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 7px; height: 7px; left: 85%; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            100% { text-shadow: 0 0 40px rgba(255,255,255,0.8); }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        /* Section Cards */
+        .section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #ff6b6b);
+            background-size: 300% 300%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Loop Items */
+        .loop-item {
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 25px;
+            margin-bottom: 12px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .loop-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #4ecdc4, #45b7d1);
+        }
+
+        .loop-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+            border-left-color: #ff6b6b;
+        }
+
+        .loop-number {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            color: #4ecdc4;
+            font-size: 1.1rem;
+            display: inline-block;
+            min-width: 30px;
+        }
+
+        .month-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-name {
+            font-weight: 500;
+        }
+
+        .counter-display {
+            background: linear-gradient(135deg, #ff6b6b, #f9ca24);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+            margin: 25px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Ultra Premium Floating Button */
+        .btn-kembali-floating {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-kembali-floating::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-kembali-floating:hover::before {
+            left: 100%;
+        }
+
+        .btn-kembali-floating:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.5);
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 30px 15px 100px 15px; }
+            .section { padding: 25px 20px; }
+            .loop-item { padding: 15px 20px; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ff6b6b, #f9ca24);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <h1>⚡ Tugas Perulangan JS</h1>
+        <p class="subtitle">Demonstrasi For, Do-While, dan ForEach dengan animasi interaktif</p>
+
+        <!-- Section 1: For Loop -->
+        <div class="section" id="for-section">
+            <div class="section-title">
+                🔄 <span>Perulangan For</span>
+            </div>
+            <div id="for-output"></div>
+        </div>
+
+        <!-- Section 2: Do-While -->
+        <div class="section" id="dowhile-section">
+            <div class="section-title">
+                ♾️ <span>Perulangan Do-While</span>
+            </div>
+            <div id="dowhile-output"></div>
+        </div>
+
+        <!-- Section 3: ForEach -->
+        <div class="section" id="foreach-section">
+            <div class="section-title">
+                📅 <span>Perulangan ForEach (Array Bulan)</span>
+            </div>
+            <div id="foreach-output"></div>
+        </div>
+    </div>
+
+    <!-- Premium Floating Button -->
+    <a href="index.html" class="btn-kembali-floating">
+        🏠 Kembali ke Index
+    </a>
+
+    <script>
+        // 1. Perulangan For - Enhanced
+        function generateForLoop() {
+            const output = document.getElementById('for-output');
+            let html = '';
+            
+            for(let counter = 12; counter < 101; counter += 3) {
+                html += `
+                    <div class="loop-item">
+                        <span class="loop-number">${counter}</span>
+                        <span>Perulangan ke <strong>${counter}</strong></span>
+                    </div>
+                `;
+            }
+            output.innerHTML = html;
+        }
+
+        // 2. Perulangan Do-While - Interactive Simulation
+        function simulateDoWhile() {
+            const output = document.getElementById('dowhile-output');
+            let counter = 0;
+            let html = `
+                <div class="counter-display" id="counter-display">Klik untuk simulasi →</div>
+                <button onclick="runDoWhileSimulation()" style="
+                    background: linear-gradient(135deg, #ff6b6b, #f9ca24);
+                    color: white;
+                    border: none;
+                    padding: 15px 30px;
+                    border-radius: 50px;
+                    font-weight: 600;
+                    font-size: 16px;
+                    cursor: pointer;
+                    box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+                    transition: all 0.3s ease;
+                    font-family: 'Orbitron', monospace;
+                " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 15px 35px rgba(255,107,107,0.6)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(255,107,107,0.4)'">
+                    🚀 Jalankan Simulasi
+                </button>
+            `;
+            output.innerHTML = html;
+        }
+
+        let simulationCounter = 0;
+        function runDoWhileSimulation() {
+            simulationCounter++;
+            const display = document.getElementById('counter-display');
+            display.textContent = `Anda sudah mengulang ${simulationCounter} kali! 🎉`;
+            display.style.background = 'linear-gradient(135deg, #4ecdc4, #45b7d1)';
+            
+            // Reset button text after 3 seconds
+            setTimeout(() => {
+                if (simulationCounter < 5) {
+                    display.textContent = 'Klik lagi untuk lanjut →';
+                    display.style.background = 'linear-gradient(135deg, #ff6b6b, #f9ca24)';
+                }
+            }, 2000);
+        }
+
+        // 3. Perulangan ForEach - Enhanced
+        function generateMonths() {
+            const months = ["January", "February", "March", "April", "May", "June", 
+                           "July", "August", "September", "October", "November", "December"];
+            
+            const output = document.getElementById('foreach-output');
+            let html = '';
+            
+            months.forEach((month, index) => {
+                html += `
+                    <div class="loop-item month-item">
+                        <span class="loop-number">${index + 1}.</span>
+                        <span class="month-name">${month}</span>
+                    </div>
+                `;
+            });
+            output.innerHTML = html;
+        }
+
+        // Initialize dengan stagger animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                generateForLoop();
+                simulateDoWhile();
+                generateMonths();
+            }, 600);
+        });
+
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
